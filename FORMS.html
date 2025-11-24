@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cordoval Biz • Buy Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#fafafa] text-gray-900 min-h-screen">
+
+  <div class="max-w-lg mx-auto pt-10 px-6 pb-32">
+
+    <!-- BUY DATA FORM -->
+    <section class="space-y-6">
+
+      <p class="text-sm text-gray-700 -mt-2">Instant data purchase for MTN, Airtel, Glo and 9mobile.</p>
+
+      <!-- Section Title Row -->
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold tracking-tight">Buy Data Bundle</h2>
+        <span class="px-3 py-1 rounded-full bg-black text-white text-xs font-medium">Instant</span>
+      </div>
+
+      <!-- Bank Account -->
+      <div class="relative w-full">
+        <input type="text" id="bank-input" value="0123456789" maxlength="10" placeholder=" "
+               class="peer block w-full border-b border-gray-300 text-gray-900 placeholder-transparent focus:border-black focus:outline-none py-2" />
+        <label for="bank-input"
+               class="absolute left-0 -top-2.5 text-gray-700 text-sm transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-black">
+          Bank Account Number
+        </label>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="relative w-full">
+        <input type="tel" id="phone-input" value="08012345678" maxlength="11" placeholder=" "
+               class="peer block w-full border-b border-gray-300 text-gray-900 placeholder-transparent focus:border-black focus:outline-none py-2" />
+        <label for="phone-input"
+               class="absolute left-0 -top-2.5 text-gray-700 text-sm transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-black">
+          Recipient Phone Number
+        </label>
+      </div>
+
+      <!-- Network Provider -->
+      <div>
+        <label class="block text-gray-600 text-sm font-medium mb-2">Network Provider</label>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" data-value="MTN" class="network-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">MTN</button>
+          <button type="button" data-value="AIRTEL" class="network-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">AIRTEL</button>
+          <button type="button" data-value="GLO" class="network-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">GLO</button>
+          <button type="button" data-value="9MOBILE" class="network-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">9MOBILE</button>
+        </div>
+        <input type="hidden" id="network-input" value="MTN" />
+      </div>
+
+      <!-- Amount -->
+      <div class="relative w-full">
+        <input type="number" id="amount-input" value="7500" placeholder=" "
+               class="peer block w-full border-b border-gray-300 text-gray-900 placeholder-transparent focus:border-black focus:outline-none py-2" />
+        <label for="amount-input"
+               class="absolute left-0 -top-2.5 text-gray-700 text-sm transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-black">
+          Amount
+        </label>
+      </div>
+
+      <!-- Data Bundle -->
+      <div>
+        <label class="block text-gray-600 text-sm font-medium mb-2">Data Bundle</label>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" data-value="10GB • 30 days" class="bundle-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">10GB • 30 days</button>
+          <button type="button" data-value="20GB • 30 days" class="bundle-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">20GB • 30 days</button>
+          <button type="button" data-value="40GB • 30 days" class="bundle-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">40GB • 30 days</button>
+          <button type="button" data-value="75GB • 30 days" class="bundle-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">75GB • 30 days</button>
+          <button type="button" data-value="100GB • 30 days" class="bundle-pill px-4 py-2 rounded-xl border border-gray-300 text-sm hover:bg-gray-100 transition shadow-sm">100GB • 30 days</button>
+        </div>
+        <input type="hidden" id="bundle-input" value="10GB • 30 days" />
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    // Provider Pills
+    document.querySelectorAll('.network-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.network-pill').forEach(p => p.classList.remove('bg-black','text-white','border-black','shadow-sm'));
+        pill.classList.add('bg-black','text-white','border-black','shadow-sm');
+        document.getElementById('network-input').value = pill.dataset.value;
+      });
+    });
+    document.querySelector('.network-pill[data-value="MTN"]').click();
+
+    // Bundle Pills
+    document.querySelectorAll('.bundle-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.bundle-pill').forEach(p => p.classList.remove('bg-black','text-white','border-black','shadow-sm'));
+        pill.classList.add('bg-black','text-white','border-black','shadow-sm');
+        document.getElementById('bundle-input').value = pill.dataset.value;
+      });
+    });
+    document.querySelector('.bundle-pill[data-value="10GB • 30 days"]').click();
+  </script>
+
+  <div class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t">
+    <button class="w-full py-4 bg-black text-white rounded-xl font-semibold active:scale-95 transition">Proceed</button>
+  </div>
+
+</body>
+</html>
